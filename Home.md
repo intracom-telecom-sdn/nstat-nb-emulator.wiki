@@ -194,4 +194,4 @@ depicted in the following figure. In this case depicted, we have four workers,
 8 switches and n number of flows, which should be greater than the number of
 switches or else some switches will remain without flows.
 
-![Example of flow distribution and operation](images/nb_flow_gen.png)
+
