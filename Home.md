@@ -189,11 +189,9 @@ distribution of flows to Flow-Worker threads and is made in a way that the
 same `Worker thread` will make additions and the equivalent deletion operations
 on the same switches.
 
-![](images/nb_flow_gen.png)
-
 An example of how distribution of flows is done on workers and switches is
 depicted in the following figure. In this case depicted, we have four workers,
 8 switches and n number of flows, which should be greater than the number of
 switches or else some switches will remain without flows.
 
-
+![Example of flow distribution and operation](https://github.com/intracom-telecom-sdn/nstat-nb-generator/blob/master/images/nb_flow_gen.png)
