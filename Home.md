@@ -189,7 +189,7 @@ distribution of flows to Flow-Worker threads and is made in a way that the
 same `Worker thread` will make additions and the equivalent deletion operations
 on the same switches.
 
-![Example of flow distribution and operation](images/nb_flow_gen.png)
+![](images/nb_flow_gen.png)
 
 An example of how distribution of flows is done on workers and switches is
 depicted in the following figure. In this case depicted, we have four workers,
