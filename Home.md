@@ -20,13 +20,13 @@ Before using one of these two methods the following steps must be done
   - Add the docker group if it doesn't already exist sudo groupadd docker
   - Add the connected user "${USER}" to the docker group. Change the user
     name to match your preferred user
-```bash
-sudo gpasswd -a ${USER} docker
-```
+    ```bash
+    sudo gpasswd -a ${USER} docker
+    ```
 - Restart the Docker daemon:
-```bash
-sudo service docker restart
-```
+  ```bash
+  sudo service docker restart
+  ```
 
 ### Download the prebuild environment
 
@@ -42,7 +42,9 @@ password: root123
 
 then make a git clone of the nstat-nb-generator repository within the container
 
+```bash
 git clone -b master [https://github.com/intracom-telecom-sdn/nstat-nb-generator.git](https://github.com/intracom-telecom-sdn/nstat-nb-generator.git)
+```
 
 activate the python virtual environment using the command
 
@@ -91,6 +93,31 @@ It takes the following command line arguments:
   request
   10. NorthBound generator logging level (Can be DEBUG, INFO or ERROR. The
     default value is DEBUG)
+
+Running this handler from the provided docker container can be done with the
+following two steps
+
+- Activate the python virtual environment, located in the container under the
+  path `/opt/venv_nb_generator` with the following command
+  ```bash
+  source `/opt/venv_nb_generator/bin/activate`
+  ```
+- Run the handler using the following command as an example on the same path
+  where the handler resides
+  ```bash
+  python3.4 run_handler.py 10.0.1.11 8181 100000 5 0 False admin admin 1 DEBUG
+  ```
+
+In case of NSTAT, to avoid a tight coupling between the core application and the
+NorthBound Generator docker container, we make the activation of python virtual
+environment using a wrapper, that resides in the `<project_path>/bin` folder.
+If we would like to use this wrapper instead of activating the python virtual
+environment, we could use the following example command in the docker
+container, from the `<project_path>/bin`
+```bash
+./venv_handler.sh run_handler.py 10.0.1.11 8181 100000 5 0 False admin admin 1 DEBUG
+```
+
 
 ## Northbound Generator usage
 
@@ -190,8 +217,8 @@ python3.4 <project_path>/src/nb_gen.py --controller-ip=10.0.1.11 --controller-po
 ```
 
 In case you use the provided docker container and you have activated the python
-virtual environment the above installation step is not necessary. You can
-directly run the example command.
+virtual environment, as described in previous sections, the above installation
+step is not necessary. You can directly run the example command.
 
 In case of [NSTAT](https://github.com/intracom-telecom-sdn/nstat), the usage
 NorthBound generator is performed through handlers.
