@@ -99,14 +99,14 @@ following two steps
 
 - Activate the python virtual environment, located in the container under the
   path `/opt/venv_nb_generator` with the following command
-  ```bash
-  source `/opt/venv_nb_generator/bin/activate`
-  ```
+```bash
+  source /opt/venv_nb_generator/bin/activate
+```
 - Run the handler using the following command as an example on the same path
   where the handler resides
-  ```bash
+```bash
   python3.4 run_handler.py 10.0.1.11 8181 100000 5 0 False admin admin 1 DEBUG
-  ```
+```
 
 In case of NSTAT, to avoid a tight coupling between the core application and the
 NorthBound Generator docker container, we make the activation of python virtual
